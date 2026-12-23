@@ -88,12 +88,6 @@ table { border-collapse: collapse; text-align: left; }
   border-bottom: 1px solid var(--rule);
   padding-bottom: 1.7rem;
 }
-.corl-takeaways .corl-header {
-  display: grid;
-  grid-template-columns: 1.48fr 1fr;
-  align-items: center;
-  gap: 2rem;
-}
 .corl .corl-overline, .corl-toc summary {
   text-transform: uppercase;
   font-size: .74rem;
@@ -106,9 +100,6 @@ table { border-collapse: collapse; text-align: left; }
 .corl-paper h1 { font-size: clamp(1.75rem,3.5vw,2.35rem); line-height: 1.21; }
 .corl .corl-by { margin: .85rem 0; color: var(--subtle); }
 .corl .corl-lead { font-size: 1.06rem; margin: 1.1rem 0 0; line-height: 1.6; }
-.corl-header figure { margin: 0; text-align: center; }
-.corl-header img { width: 100%; height: auto; padding: .35rem; background: white; }
-.corl-header figcaption { margin: .4rem 0 0; font-size: .82rem; color: var(--subtle); }
 .corl-toc {
   width: 12.3rem;
   margin-right: 2.55rem;
@@ -140,7 +131,7 @@ table { border-collapse: collapse; text-align: left; }
 .corl-copy :is(ul,ol) { padding-left: 1.22rem; }
 .corl-copy li { margin-bottom: .74rem; padding-left: .2rem; }
 .corl-copy li::marker { color: var(--accent); }
-.corl-copy :is(p,li) a, .corl-header figcaption a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; text-decoration-color: color-mix(in srgb, var(--accent) 43%, transparent); }
+.corl-copy :is(p,li) a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; text-decoration-color: color-mix(in srgb, var(--accent) 43%, transparent); }
 .corl-copy :is(p,li) a:hover { text-decoration-color: currentColor; }
 .corl-copy table { width: 100%; margin: 1.1rem 0 1.7rem; font-size: .89rem; line-height: 1.5; }
 .corl-copy :is(td,th) { padding: .72rem .55rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
@@ -181,7 +172,6 @@ table { border-collapse: collapse; text-align: left; }
   .corl-toc { position: static; width: auto; max-height: none; margin: 0 0 1.35rem; }
   .corl-toc ol { columns: 2; }
   .corl-toc li { break-inside: avoid; }
-  .corl-takeaways .corl-header { gap: 1rem; }
   .corl .corl-find { display: grid; grid-template-columns: 1fr; gap: .45rem; }
 }
 @media (max-width: 640px) {
@@ -190,8 +180,7 @@ table { border-collapse: collapse; text-align: left; }
   .corl .corl-tabs { justify-content: space-between; gap: .36rem; font-size: clamp(.74rem, 3.5vw, .89rem); }
   .corl-tabs a { padding-bottom: .66rem; }
   .corl-takeaways h1 { text-wrap: balance; }
-  .corl .corl-header { display: block; margin: 1.65rem 0 1.25rem; padding-bottom: 1.25rem; }
-  .corl-header figure { margin: 1.35rem auto 0; max-width: 19rem; }
+  .corl .corl-header { margin: 1.65rem 0 1.25rem; padding-bottom: 1.25rem; }
   .corl-toc ol { columns: 1; }
   .corl-copy h2 { font-size: 1.42rem; }
   .corl-copy table { display: block; overflow-x: auto; overflow-wrap: normal; }
