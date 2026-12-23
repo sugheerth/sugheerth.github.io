@@ -215,6 +215,12 @@ plugins:
 
 # Sitemap settings
 defaults:
+  # Shared by direct link. Keep all conference notes out of navigation and search.
+  - scope:
+      path: "_pages/CoRL2026"
+    values:
+      nav: false
+      sitemap: false
   - scope:
       path: "assets"
     values:

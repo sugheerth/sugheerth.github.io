@@ -1,0 +1,40 @@
+---
+layout: corl2026
+title: CoRL 2026 paper index
+permalink: /CoRL2026/papers/
+corl_title: Paper index
+corl_kind: papers
+description: Browse 41 conference posters and seven related readings by research topic, title or author.
+---
+{% assign papers = site.pages | where: 'corl_kind', 'paper' | sort: 'corl_id' %}
+{% assign topics = 'Diffusion and flow steering,Safety in generative motion planning,VLMs and VLAs,World models' | split: ',' %}
+<p><b>P01–P41</b> correspond to the poster photographs. <b>R01–R07</b> are related readings. The <a href="/CoRL2026/deep-dive/#chosen-papers">11 chosen papers</a> form the core of the research presentation.</p>
+<div class="corl-find" hidden>
+  <label>Search papers
+    <input id="corl-search" type="search" placeholder="Title, author or ID" autocomplete="off">
+  </label>
+  <label>Topic
+    <select id="corl-topic">
+      <option value="">All topics</option>
+      {% for topic in topics %}<option>{{ topic }}</option>{% endfor %}
+    </select>
+  </label>
+  <output id="corl-count" for="corl-search corl-topic" aria-live="polite"></output>
+</div>
+{% for topic in topics %}
+  {% assign group = papers | where: 'corl_topic', topic %}
+  <section class="corl-group">
+    <h2 id="{{ topic | slugify }}">{{ topic }}</h2>
+    <ul>
+      {% for paper in group %}
+        <li>
+          <a href="{{ paper.url | relative_url }}">
+            <span>{{ paper.corl_id }}</span>
+            <span>{{ paper.corl_title | escape }}<small>{{ paper.corl_by | split: ' · ' | first | escape }}{% if paper.corl_selected %} · Chosen paper{% endif %}</small></span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}
+<p id="corl-empty" hidden>No papers match these filters. Try another title or select all topics.</p>

@@ -1,0 +1,108 @@
+{% assign kind = page.corl_kind %}
+{% assign root = '/CoRL2026/' %}
+{% assign tab = kind %}
+{% if kind == 'paper' %}{% assign tab = 'papers' %}{% endif %}
+{% assign tabs = 'takeaways,deep-dive,papers,posters' | split: ',' %}
+{% assign labels = 'Takeaways,Deep dive,Paper index,Posters' | split: ',' %}
+
+{% capture local_title %}{% if kind == 'paper' %}{{ page.corl_id }} · {{ page.title }}{% else %}{{ page.corl_title }}{% endif %} | CoRL 2026{% endcapture %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ local_title | escape_once }}</title>
+    <meta name="description" content="{{ page.description | escape_once }}">
+    <meta name="robots" content="noindex, nofollow, noimageindex">
+    <meta name="referrer" content="no-referrer">
+    <meta property="og:site_name" content="CoRL 2026 research notes">
+    <meta property="og:title" content="{{ local_title | escape_once }}">
+    <meta property="og:description" content="{{ page.description | escape_once }}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="icon" href="{{ '/assets/corl2026/mark.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ '/assets/corl2026/notes.css' | relative_url }}">
+    {% if kind == 'paper' or kind == 'deep-dive' %}
+      <script defer src="{{ site.third_party_libraries.mathjax.url.js }}" integrity="{{ site.third_party_libraries.mathjax.integrity.js }}" crossorigin="anonymous"></script>
+    {% endif %}
+    <script src="{{ '/assets/corl2026/notes.js' | relative_url }}" defer></script>
+  </head>
+  <body>
+    <div class="corl corl-{{ kind }}" id="corl-top">
+      <header class="corl-masthead">
+        <a class="corl-brand" href="{{ root | relative_url }}" aria-label="CoRL 2026 takeaways">
+          <img src="{{ '/assets/corl2026/mark.svg' | relative_url }}" width="30" height="30" alt="">
+          CoRL 2026
+        </a>
+        <nav class="corl-tabs" aria-label="CoRL 2026">
+          {% for section in tabs %}
+            {% assign href = root %}
+            {% if section != 'takeaways' %}{% assign href = root | append: section | append: '/' %}{% endif %}
+            <a href="{{ href | relative_url }}"{% if tab == section %} aria-current="{% if kind == 'paper' %}location{% else %}page{% endif %}"{% endif %}>{{ labels[forloop.index0] }}</a>
+          {% endfor %}
+        </nav>
+      </header>
+      <main>
+        <div class="corl-header">
+          <div>
+            <p class="corl-overline">
+              {% case kind %}
+                {% when 'takeaways' %}Research takeaways
+                {% when 'deep-dive' %}Research deep dive
+                {% when 'posters' %}43 photos · 41 papers
+                {% when 'papers' %}48 paper notes
+                {% when 'paper' %}<a href="{{ root | append: 'papers/' | relative_url }}">{{ page.corl_id }}</a> &nbsp; / &nbsp; <a href="{{ root | append: 'deep-dive/' | relative_url }}#{{ page.corl_topic | slugify }}">{{ page.corl_topic }}</a>
+              {% endcase %}
+            </p>
+            <h1>{{ page.corl_title | escape }}</h1>
+            {% if page.corl_intro %}<p class="corl-lead">{{ page.corl_intro | escape }}</p>{% endif %}
+            {% if kind == 'paper' %}
+              <p class="corl-by">{{ page.corl_by | escape }}</p>
+              <nav aria-label="Related sections" class="corl-related">
+                <a href="{{ page.corl_summary | relative_url }}">Research summary</a>
+                {% if page.corl_selected %}<a href="{{ root | append: 'deep-dive/' | relative_url }}#chosen-papers">Chosen papers</a>{% endif %}
+                {% if page.corl_back %}<a href="{{ page.corl_back | relative_url }}">Related takeaway</a>{% endif %}
+              </nav>
+            {% endif %}
+          </div>
+          {% if kind == 'takeaways' %}
+            <figure>
+              <a href="{{ '/assets/corl2026/figures/P26-F1-p2.webp' | relative_url }}">
+                <img src="{{ '/assets/corl2026/figures/P26-F1-p2.webp' | relative_url }}" alt="Paths through clutter and around a curved obstacle under three types of guidance">
+              </a>
+              <figcaption>How guidance changes a route · <a href="{{ root | append: 'papers/p26/' | relative_url }}">BayesFP, Fig. 1</a></figcaption>
+            </figure>
+          {% endif %}
+        </div>
+
+        <div class="corl-body">
+          {% if page.corl_sections.size > 2 %}
+            <nav class="corl-toc" aria-label="On this page">
+              <details open>
+                <summary>On this page</summary>
+                <ol>
+                  {% for h in page.corl_sections %}
+                    <li><a href="#{{ h.anchor }}">{{ h.label | escape }}</a></li>
+                  {% endfor %}
+                </ol>
+              </details>
+            </nav>
+          {% endif %}
+          <article class="corl-copy">
+            {{ content }}
+          </article>
+        </div>
+      </main>
+      <nav class="corl-end" aria-label="Continue reading">
+        {% if kind == 'takeaways' %}
+          <a href="{{ root | append: 'deep-dive/' | relative_url }}#chosen-papers">Explore the 11 chosen papers →</a>
+        {% else %}
+          <a href="{{ root | relative_url }}">← Research takeaways</a>
+        {% endif %}
+        {% if kind != 'papers' %}<a href="{{ root | append: 'papers/' | relative_url }}">All 48 papers</a>{% endif %}
+        <a href="#corl-top">Back to top ↑</a>
+      </nav>
+    </div>
+  </body>
+</html>
